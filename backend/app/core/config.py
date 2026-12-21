@@ -58,11 +58,13 @@ class Settings:
         from urllib.parse import quote_plus
         user = quote_plus(self.DB_USER)
         password = quote_plus(self.DB_PASSWORD)
+        # Pin the psycopg2 driver explicitly: SQLAlchemy 2.1+ maps a bare
+        # "postgresql://" URL to psycopg (v3), which is not installed.
         # Cloud SQL uses Unix socket paths starting with /cloudsql/
         if self.DB_HOST.startswith("/cloudsql/"):
-            return f"postgresql://{user}:{password}@/{self.DB_NAME}?host={self.DB_HOST}"
-        # Standard TCP connection (local dev / docker-compose)
-        return f"postgresql://{user}:{password}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+            return f"postgresql+psycopg2://{user}:{password}@/{self.DB_NAME}?host={self.DB_HOST}"
+        # Standard TCP connection (local dev / docker-compose / Northflank)
+        return f"postgresql+psycopg2://{user}:{password}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
 
 # Singleton Instance
 try:
