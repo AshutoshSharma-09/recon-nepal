@@ -311,9 +311,9 @@ export default function StockAcquisitionRecon({
                     })}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 w-full sm:w-auto">
                     {/* Search */}
-                    <div className="relative">
+                    <div className="relative flex-1 sm:flex-none">
                         <svg className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
@@ -322,7 +322,7 @@ export default function StockAcquisitionRecon({
                             value={searchText}
                             onChange={e => { setSearchText(e.target.value); resetPage(); }}
                             placeholder="Search Portfolio, Scrip…"
-                            className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-56"
+                            className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-56"
                         />
                     </div>
                     {/* Upload Files button */}
@@ -355,7 +355,7 @@ export default function StockAcquisitionRecon({
                         </button>
                     </div>
                 ) : (
-                    <table className="w-full text-left border-collapse text-xs table-fixed">
+                    <table className="w-full min-w-[960px] text-left border-collapse text-xs table-fixed">
                         <colgroup>
                             <col className="w-[12%]" />
                             <col className="w-[10%]" />
@@ -381,7 +381,7 @@ export default function StockAcquisitionRecon({
                         <tbody className="divide-y divide-slate-100">
                             {pageRows.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="text-center py-10 text-gray-400">No rows match your filters</td>
+                                    <td colSpan={8} className="text-center py-10 text-gray-400"><div className="sticky left-0 max-w-[calc(100vw-2rem)] lg:static lg:max-w-none">No rows match your filters</div></td>
                                 </tr>
                             ) : (
                                 pageRows.map((row, idx) => {

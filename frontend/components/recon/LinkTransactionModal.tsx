@@ -82,8 +82,8 @@ export function LinkTransactionModal({ isOpen, onClose, onConfirm, data, toleran
     }
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm">
-            <div className="relative bg-white rounded-lg shadow-xl w-[480px] overflow-hidden font-sans text-sm text-gray-800">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm p-4">
+            <div className="relative bg-white rounded-lg shadow-xl w-full max-w-[480px] max-h-[90dvh] overflow-y-auto font-sans text-sm text-gray-800">
                 {/* Close Button (Top Right) */}
                 <button
                     onClick={onClose}

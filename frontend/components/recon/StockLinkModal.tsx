@@ -51,8 +51,8 @@ export function StockLinkModal({
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-            <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+            <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm max-h-[90dvh] overflow-y-auto">
                 {/* Header */}
                 <div className="bg-gradient-to-r from-[#172554] to-[#1e3a8a] px-5 py-4">
                     <h2 className="text-white font-bold text-sm tracking-wide uppercase">Manual Link</h2>

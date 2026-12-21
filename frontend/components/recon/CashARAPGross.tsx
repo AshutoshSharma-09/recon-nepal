@@ -119,8 +119,8 @@ export function CashARAPGross({ title = "Cash ↔ AR/AP (Gross)", filter, onAuto
 
             {/* Data Table */}
             <div className="flex-1 overflow-hidden flex flex-col min-h-0">
-                <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
-                    <table className="w-full text-left border-collapse text-[11px]">
+                <div className="flex-1 overflow-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
+                    <table className="w-full min-w-[720px] text-left border-collapse text-[11px]">
                         <thead className="sticky top-0 z-10 bg-gray-50 border-b border-gray-200">
                             <tr>
                                 <th className="px-4 py-3 font-medium text-gray-500 uppercase tracking-wide text-left whitespace-nowrap">Date</th>

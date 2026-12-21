@@ -46,19 +46,19 @@ export function Sidebar({ onBankUpload, onBrokerUpload, isProcessing, isUploadin
             {/* Mobile Overlay */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 bg-black/50 z-20 md:hidden backdrop-blur-sm"
+                    className="fixed inset-0 bg-black/50 z-20 lg:hidden backdrop-blur-sm"
                     onClick={onClose}
                 />
             )}
 
             <aside className={`
-                fixed md:static inset-y-0 left-0 z-30
-                w-48 bg-gradient-to-b from-[#1e40af] to-[#1e3a8a] text-white 
+                fixed lg:static inset-y-0 left-0 z-30
+                w-64 max-w-[85vw] lg:w-48 bg-gradient-to-b from-[#1e40af] to-[#1e3a8a] text-white 
                 flex flex-col h-full shrink-0 border-r border-[#1e3a8a] text-xs 
                 overflow-y-auto no-scrollbar shadow-xl transition-transform duration-300 ease-in-out
-                ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+                ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
             `}>
-                <div className="flex justify-end p-2 md:hidden">
+                <div className="flex justify-end p-2 lg:hidden">
                     <button onClick={onClose} className="p-1 text-white/70 hover:text-white">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
                     </button>

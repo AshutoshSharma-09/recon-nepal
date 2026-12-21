@@ -144,7 +144,7 @@ export function Exceptions({
     const isCashTab = ['Bank', 'CashAR', 'CashAP'].includes(activeTab);
 
     return (
-        <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 h-full flex flex-col">
+        <div className="bg-white p-3 sm:p-4 rounded-lg shadow-sm border border-gray-200 h-full flex flex-col">
             {/* Header */}
             <div className="mb-4">
                 <h2 className="text-gray-800 text-base font-bold tracking-tight">Manual Match</h2>
@@ -152,12 +152,12 @@ export function Exceptions({
             </div>
 
             {/* Tab Navigation */}
-            <div className="flex items-center gap-1 mb-4 border-b border-gray-200 flex-wrap">
+            <div className="flex items-center gap-1 mb-4 border-b border-gray-200 overflow-x-auto no-scrollbar">
                 {(Object.keys(TAB_LABELS) as ReconTab[]).map(tab => (
                     <button
                         key={tab}
                         onClick={() => handleTabChange(tab)}
-                        className={`px-3 py-2 text-xs font-medium rounded-t-lg transition-colors border-t border-x relative -mb-px ${activeTab === tab
+                        className={`shrink-0 whitespace-nowrap px-3 py-2 text-xs font-medium rounded-t-lg transition-colors border-t border-x relative -mb-px ${activeTab === tab
                             ? 'bg-white text-blue-700 border-gray-200 border-b-transparent z-10'
                             : 'bg-gray-50 text-gray-500 border-transparent hover:text-gray-700'
                             }`}
@@ -183,7 +183,7 @@ export function Exceptions({
 
             {/* Table Container */}
             <div className="flex-1 overflow-hidden flex flex-col min-h-0">
-                <div className="flex-1 overflow-y-auto">
+                <div className="flex-1 overflow-auto">
                     {paged.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-20 text-gray-400">
                             <svg className="w-10 h-10 mb-3 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -193,7 +193,7 @@ export function Exceptions({
                             <p className="text-xs mt-1">Manual matches will appear here once created</p>
                         </div>
                     ) : isCashTab ? (
-                        <table className="w-full text-xs border-collapse">
+                        <table className="w-full min-w-[720px] text-xs border-collapse">
                             <thead className="sticky top-0 bg-gray-50 border-b border-gray-200 z-10">
                                 <tr>
                                     <th className="px-4 py-3 text-left font-semibold text-gray-500 uppercase tracking-wide">Portfolio ID</th>
@@ -223,7 +223,7 @@ export function Exceptions({
                             </tbody>
                         </table>
                     ) : (
-                        <table className="w-full text-xs border-collapse">
+                        <table className="w-full min-w-[720px] text-xs border-collapse">
                             <thead className="sticky top-0 bg-gray-50 border-b border-gray-200 z-10">
                                 <tr>
                                     <th className="px-4 py-3 text-left font-semibold text-gray-500 uppercase tracking-wide">Portfolio ID</th>

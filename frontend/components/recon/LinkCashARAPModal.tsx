@@ -10,8 +10,8 @@ export function LinkCashARAPModal({ isOpen, onClose, onConfirm }: LinkCashARAPMo
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm">
-            <div className="bg-[#e2e8f0] rounded-lg shadow-xl w-[400px] p-4 font-sans text-sm text-gray-800 border border-gray-300">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm p-4">
+            <div className="bg-[#e2e8f0] rounded-lg shadow-xl w-full max-w-[400px] max-h-[90dvh] overflow-y-auto p-4 font-sans text-sm text-gray-800 border border-gray-300">
 
                 {/* Header */}
                 <h3 className="font-bold text-lg text-black mb-2">Link Cash ↔ AR/AP</h3>

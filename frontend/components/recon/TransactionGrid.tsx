@@ -37,7 +37,7 @@ export function TransactionGrid({ title, transactions, type }: TransactionGridPr
             </div>
 
             <div className="flex-1 overflow-auto">
-                <table className="w-full text-sm text-left">
+                <table className="w-full min-w-[640px] text-sm text-left">
                     <thead className="text-xs text-gray-700 uppercase bg-gray-50 sticky top-0 z-10">
                         <tr>
                             <th className="px-4 py-3">Date</th>

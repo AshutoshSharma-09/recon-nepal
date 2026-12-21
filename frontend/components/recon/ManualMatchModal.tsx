@@ -29,8 +29,8 @@ export function ManualMatchModal({ isOpen, onClose, onConfirm, selectedBankRows,
     const isMatchable = diff < 0.05; // Tolerance
 
     return (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm">
-            <div className="bg-white rounded-lg shadow-xl w-[700px] overflow-hidden font-sans text-sm text-gray-800 flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm p-4">
+            <div className="bg-white rounded-lg shadow-xl w-full max-w-[700px] overflow-hidden font-sans text-sm text-gray-800 flex flex-col max-h-[90dvh]">
                 {/* Header */}
                 <div className="px-5 py-3 border-b border-gray-200 flex justify-between items-center bg-gray-50">
                     <div>
@@ -45,7 +45,7 @@ export function ManualMatchModal({ isOpen, onClose, onConfirm, selectedBankRows,
                 {/* Body */}
                 <div className="p-5 overflow-y-auto">
 
-                    <div className="grid grid-cols-2 gap-4 h-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 h-full">
                         {/* Bank Side */}
                         <div className="flex flex-col h-full border rounded-md overflow-hidden">
                             <div className="bg-blue-50 px-3 py-2 border-b font-semibold text-blue-800 flex justify-between text-xs">

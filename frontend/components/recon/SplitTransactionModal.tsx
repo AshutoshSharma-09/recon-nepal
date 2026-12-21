@@ -109,8 +109,8 @@ export function SplitTransactionModal({ isOpen, onClose, onConfirm, parentRow, c
     const isMatched = Math.abs(remaining) < 0.05;
 
     return (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 backdrop-blur-sm">
-            <div className="relative bg-white rounded-xl shadow-2xl w-[700px] overflow-hidden font-sans text-sm text-gray-800 animate-in fade-in zoom-in duration-200 flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 backdrop-blur-sm p-4">
+            <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-[700px] overflow-hidden font-sans text-sm text-gray-800 animate-in fade-in zoom-in duration-200 flex flex-col max-h-[90dvh]">
 
                 {/* Close Button (Top Right) */}
                 <button

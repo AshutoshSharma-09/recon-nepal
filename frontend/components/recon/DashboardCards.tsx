@@ -35,16 +35,16 @@ function DashboardCard({ title, count, description, subtext, isActive, variant =
     const icon = getIcon();
 
     return (
-        <div className={`p-5 rounded-xl flex flex-col transition-all duration-200 border ${bgColorClasses} ${isActive
+        <div className={`p-3.5 sm:p-5 rounded-xl flex flex-col min-w-0 transition-all duration-200 border ${bgColorClasses} ${isActive
             ? 'shadow-[0_8px_30px_rgba(0,0,0,0.12)] ring-1 ring-blue-100'
             : 'shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]'
             }`}>
-            <div className="flex justify-between items-start mb-3">
-                <h3 className="text-[#111827] font-medium text-[15px]">{title}</h3>
+            <div className="flex justify-between items-start gap-2 mb-2 sm:mb-3">
+                <h3 className="text-[#111827] font-medium text-sm sm:text-[15px] truncate">{title}</h3>
                 {icon && <div>{icon}</div>}
             </div>
-            {count !== undefined && <div className="text-[#111827] text-3xl font-bold tracking-tight mb-2">{count}</div>}
-            <p className="text-[#6B7280] text-[13px] font-normal leading-relaxed">{description}</p>
+            {count !== undefined && <div className="text-[#111827] text-2xl sm:text-3xl font-bold tracking-tight mb-2">{count}</div>}
+            <p className="text-[#6B7280] text-xs sm:text-[13px] font-normal leading-relaxed">{description}</p>
             {subtext && <p className="text-gray-400 text-[11px] mt-2 leading-snug">{subtext}</p>}
         </div>
     );
@@ -70,7 +70,7 @@ export function DashboardCards({ summary }: DashboardCardsProps) {
     const matchPercentage = totalRecords > 0 ? ((totalMatches / totalRecords) * 100).toFixed(1) : "0.0";
 
     return (
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6">
             <DashboardCard
                 title="Overview"
                 count={`${matchPercentage}%`}

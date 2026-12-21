@@ -759,13 +759,13 @@ export default function IngestPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-[#F6F8FB] font-sans text-sm overflow-hidden text-slate-800">
+    <div className="flex flex-col h-screen supports-[height:100dvh]:h-dvh bg-[#F6F8FB] font-sans text-sm overflow-hidden text-slate-800">
       {/* Header - Full Width */}
       <header className="bg-gradient-to-r from-[#172554] via-[#1e3a8a] to-[#172554] text-white h-14 flex items-center justify-between px-4 sm:px-6 shrink-0 border-b border-white/5 shadow-xl z-20 relative backdrop-blur-md">
         <div className="flex items-center gap-3">
           {/* Hamburger Menu - Mobile Only */}
           <button
-            className="md:hidden p-1 hover:bg-white/10 rounded-md transition-colors"
+            className="lg:hidden p-1 hover:bg-white/10 rounded-md transition-colors" aria-label="Open menu"
             onClick={() => setIsSidebarOpen(true)}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -834,37 +834,37 @@ export default function IngestPage() {
         />
 
         {/* Main Content */}
-        <main className="flex-1 overflow-auto p-4 bg-[#F6F8FB]">
+        <main className="flex-1 min-w-0 overflow-auto p-3 sm:p-4 bg-[#F6F8FB]">
           {/* Tabs */}
-          <div className="flex flex-wrap gap-1 mb-4 border-b border-[#1e3b8b]/30">
+          <div className="flex gap-1 mb-4 border-b border-[#1e3b8b]/30 overflow-x-auto no-scrollbar">
             <button
               onClick={() => setActiveTab('Dashboard')}
-              className={`px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'Dashboard' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
+              className={`shrink-0 whitespace-nowrap px-3 sm:px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'Dashboard' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
             >
               Dashboard
             </button>
             <button
               onClick={() => setActiveTab('BankBrokerNet')}
-              className={`px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'BankBrokerNet' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
+              className={`shrink-0 whitespace-nowrap px-3 sm:px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'BankBrokerNet' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
             >
               Bank Reconciliation
             </button>
             <button
               onClick={() => setActiveTab('BrokerCash')}
-              className={`px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'BrokerCash' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
+              className={`shrink-0 whitespace-nowrap px-3 sm:px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'BrokerCash' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
             >
               Broker Reconciliation
             </button>
 
             <button
               onClick={() => setActiveTab('Stock Reconciliation')}
-              className={`px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'Stock Reconciliation' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
+              className={`shrink-0 whitespace-nowrap px-3 sm:px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'Stock Reconciliation' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
             >
               Stock Reconciliation
             </button>
             <button
               onClick={() => setActiveTab('Exceptions')}
-              className={`px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'Exceptions' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
+              className={`shrink-0 whitespace-nowrap px-3 sm:px-4 py-2 rounded-t-md text-xs font-medium transition-colors ${activeTab === 'Exceptions' ? 'bg-[#1e3b8b] text-white' : 'bg-white text-[#1b398a] hover:bg-blue-50 border-t border-x border-transparent hover:border-blue-100'}`}
             >
               Manual Match
             </button>
@@ -875,7 +875,7 @@ export default function IngestPage() {
           {activeTab === 'Dashboard' && (
             <>
               {/* Dashboard View Dropdown */}
-              <div className="flex items-center gap-4 mb-4">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-4">
                 <div className="relative inline-block text-left">
                   <select
                     value={dashboardView}
@@ -890,7 +890,7 @@ export default function IngestPage() {
 
                 {/* Broker Sub-Options */}
                 {dashboardView === 'Broker' && (
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <button
                       onClick={() => setDashboardBrokerSubView('CashAR')}
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all border ${dashboardBrokerSubView === 'CashAR'
@@ -1090,10 +1090,10 @@ export default function IngestPage() {
           {activeTab === 'BrokerCash' && (
             <div className="flex flex-col h-full">
               {/* Sub-Navigation — Broker-Cash hidden */}
-              <div className="flex gap-2 mb-4 bg-white/50 p-1 rounded-lg w-fit">
+              <div className="flex gap-2 mb-4 bg-white/50 p-1 rounded-lg w-fit max-w-full overflow-x-auto no-scrollbar">
                 <button
                   onClick={() => setBrokerSubTab('CashAR')}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${brokerSubTab === 'CashAR'
+                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${brokerSubTab === 'CashAR'
                     ? 'bg-[#1e3b8b] text-white shadow-sm'
                     : 'text-slate-600 hover:bg-white hover:text-[#1e3b8b]'
                     }`}
@@ -1102,7 +1102,7 @@ export default function IngestPage() {
                 </button>
                 <button
                   onClick={() => setBrokerSubTab('CashAP')}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${brokerSubTab === 'CashAP'
+                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${brokerSubTab === 'CashAP'
                     ? 'bg-[#1e3b8b] text-white shadow-sm'
                     : 'text-slate-600 hover:bg-white hover:text-[#1e3b8b]'
                     }`}
@@ -1183,10 +1183,10 @@ export default function IngestPage() {
           {activeTab === 'Stock Reconciliation' && (
             <div className="flex flex-col h-full">
               {/* Level 1 Sub-Navigation: Position / Movement */}
-              <div className="flex gap-2 mb-4 bg-white/50 p-1 rounded-lg w-fit">
+              <div className="flex gap-2 mb-4 bg-white/50 p-1 rounded-lg w-fit max-w-full overflow-x-auto no-scrollbar">
                 <button
                   onClick={() => setStockSubTab('Position')}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${stockSubTab === 'Position'
+                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${stockSubTab === 'Position'
                     ? 'bg-[#1e3b8b] text-white shadow-sm'
                     : 'text-slate-600 hover:bg-white hover:text-[#1e3b8b]'
                     }`}
@@ -1195,7 +1195,7 @@ export default function IngestPage() {
                 </button>
                 <button
                   onClick={() => setStockSubTab('Movement')}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${stockSubTab === 'Movement'
+                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${stockSubTab === 'Movement'
                     ? 'bg-[#1e3b8b] text-white shadow-sm'
                     : 'text-slate-600 hover:bg-white hover:text-[#1e3b8b]'
                     }`}
@@ -1232,10 +1232,10 @@ export default function IngestPage() {
                 {stockSubTab === 'Movement' && (
                   <div className="flex flex-col h-full">
                     {/* Level 2 Sub-Navigation: Acquisition / Liquidation */}
-                    <div className="flex gap-2 mb-4 bg-white/50 p-1 rounded-lg w-fit">
+                    <div className="flex gap-2 mb-4 bg-white/50 p-1 rounded-lg w-fit max-w-full overflow-x-auto no-scrollbar">
                       <button
                         onClick={() => setMovementSubTab('Acquisition')}
-                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${movementSubTab === 'Acquisition'
+                        className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${movementSubTab === 'Acquisition'
                           ? 'bg-[#1e3b8b] text-white shadow-sm'
                           : 'text-slate-600 hover:bg-white hover:text-[#1e3b8b]'
                           }`}
@@ -1244,7 +1244,7 @@ export default function IngestPage() {
                       </button>
                       <button
                         onClick={() => setMovementSubTab('Liquidation')}
-                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${movementSubTab === 'Liquidation'
+                        className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${movementSubTab === 'Liquidation'
                           ? 'bg-[#1e3b8b] text-white shadow-sm'
                           : 'text-slate-600 hover:bg-white hover:text-[#1e3b8b]'
                           }`}

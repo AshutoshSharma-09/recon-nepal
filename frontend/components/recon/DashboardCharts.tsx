@@ -148,9 +148,9 @@ export function DashboardCharts({ summary }: DashboardChartsProps) {
                                 <Pie
                                     data={activePieData}
                                     cx="50%"
-                                    cy="50%"
+                                    cy="45%"
                                     innerRadius={0}
-                                    outerRadius={85}
+                                    outerRadius="78%"
                                     dataKey="value"
                                     stroke="none"
                                     onMouseEnter={onPieEnter}
@@ -183,12 +183,12 @@ export function DashboardCharts({ summary }: DashboardChartsProps) {
                                     ))}
                                 </Pie>
                                 <Legend
-                                    layout="vertical"
-                                    verticalAlign="middle"
-                                    align="right"
+                                    layout="horizontal"
+                                    verticalAlign="bottom"
+                                    align="center"
                                     iconType="circle"
                                     iconSize={8}
-                                    wrapperStyle={{ fontSize: '11px', color: '#475569', right: 0 }}
+                                    wrapperStyle={{ fontSize: '11px', color: '#475569' }}
                                     formatter={(value, entry: any) => {
                                         // Use legendColor from payload if available, or fall back
                                         const color = entry.payload.legendColor || entry.color;

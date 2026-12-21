@@ -98,7 +98,7 @@ export function Pagination({
 
     return (
         <>
-            <div className="flex items-center justify-between px-4 py-3 bg-white border-t border-gray-200">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 px-3 sm:px-4 py-3 bg-white border-t border-gray-200">
                 {/* Left: Page size selector */}
                 <div className="flex items-center gap-2">
                     <span className="text-xs text-gray-600">Show</span>
@@ -132,7 +132,7 @@ export function Pagination({
                 </div>
 
                 {/* Center: Page navigation */}
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center justify-center gap-1">
                     {/* First */}
                     <button
                         onClick={() => onPageChange(1)}

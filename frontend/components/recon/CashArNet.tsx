@@ -584,14 +584,14 @@ export function CashArNet({
                         );
                     })}
                 </div>
-                <div className="flex items-center gap-2">
-                    <div className="relative">
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                    <div className="relative flex-1 sm:flex-none">
                         <svg className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                         <input type="text" placeholder="Search Portfolio ID…" value={searchQuery}
                             onChange={e => { setSearchQuery(e.target.value); setCurrentPage(1); }}
-                            className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-56" />
+                            className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-56" />
                     </div>
                     <button onClick={() => {
                         if (onResetFiles) onResetFiles();
@@ -609,7 +609,7 @@ export function CashArNet({
             {/* Table */}
             <div className="flex-1 overflow-hidden flex flex-col min-h-0">
                 <div className="flex-1 overflow-auto bg-white rounded-xl border border-slate-200 shadow-sm">
-                    <table className="w-full text-left border-collapse text-xs table-fixed">
+                    <table className="w-full min-w-[960px] text-left border-collapse text-xs table-fixed">
                         <thead className="bg-slate-50 border-b border-slate-200 sticky top-0">
                             <tr>
                                 <th className="w-[11%] px-3 py-2.5 text-slate-600 font-semibold">Portfolio ID</th>
@@ -626,7 +626,7 @@ export function CashArNet({
                         </thead>
                         <tbody className="divide-y divide-slate-100">
                             {paginatedRows.length === 0 ? (
-                                <tr><td colSpan={10} className="text-center text-slate-400 py-20 text-sm italic">No records to display.</td></tr>
+                                <tr><td colSpan={10} className="text-center text-slate-400 py-20 text-sm italic"><div className="sticky left-0 max-w-[calc(100vw-2rem)] lg:static lg:max-w-none">No records to display.</div></td></tr>
                             ) : (
                                 paginatedRows.map((row, idx) => (
                                     <tr key={idx} className="hover:bg-slate-50 transition-colors">
@@ -711,8 +711,8 @@ export function CashArNet({
 
             {/* Reason Detail Modal */}
             {isReasonModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-                    <div className="bg-white rounded-lg shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+                    <div className="bg-white rounded-lg shadow-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto">
                         <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 flex items-center justify-between">
                             <h3 className="text-lg font-semibold text-white">Reason Details</h3>
                             <button onClick={() => setIsReasonModalOpen(false)} className="text-white/80 hover:text-white transition-colors">
